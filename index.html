@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevSpace | Cyberpunk Developer Portfolio & Terminal Resume</title>
+  <meta name="description" content="High-scale cyberpunk developer portfolio & terminal resume engine — 100k+ LOC, 100+ PRs, interactive GUI and CLI modes." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Tailwind CSS config (must run before the CDN script initializes).
+       NOTE: legacy token names (neon/magenta/green/amber) are kept for class
+       compatibility across the JS templates, remapped to the light palette. */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            border: '#E2E8F0',
+            neon: '#2563EB',      /* primary action accent (indigo/blue) */
+            magenta: '#E11D48',   /* soft rose */
+            green: '#10B981',     /* emerald */
+            amber: '#F59E0B',     /* amber */
+          },
+          fontFamily: {
+            ui: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden font-ui">
+
+  <!-- ===================== GLOBAL TOP NAV / STATUS BAR ===================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md backdrop-saturate-150">
+    <div class="flex items-center justify-between px-4 md:px-6 h-16">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="window.__DS_switchToGui && window.__DS_switchToGui()">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#3B82F6] flex items-center justify-center shadow-sm">
+          <span class="text-[10px] font-black text-white">DS</span>
+        </div>
+        <div>
+          <div class="text-sm font-bold text-[#0F172A] tracking-tight">DEVSPACE</div>
+          <div class="text-[10px] text-[#64748B] uppercase tracking-wider">portfolio · terminal</div>
+        </div>
+      </div>
+
+      <!-- Mode Toggle (mobile: customizer only) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="btn-customizer" class="w-9 h-9 rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[#475569] hover:bg-[#F1F5F9] transition" title="Settings">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573z"></path></svg>
+        </button>
+      </div>
+
+      <!-- Center: Status + Mode Toggle + Ticker (desktop) -->
+      <div class="hidden md:flex items-center gap-6 flex-1 justify-center">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span id="status-badge" class="text-xs font-mono font-bold">SYSTEM ONLINE | GUI MODE | OPEN TO ROLES</span>
+        </div>
+        <div class="flex items-center gap-2 border-l border-[#E2E8F0] pl-4">
+          <div class="text-[10px] text-[#64748B] uppercase tracking-wider">MODE</div>
+          <button id="btn-mode-toggle" class="ml-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-semibold text-[#475569] hover:bg-[#F1F5F9] transition">
+            <span id="mode-label">GUI</span>
+            <span id="mode-pill" class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+          </button>
+        </div>
+        <div class="flex-1 mx-4">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[10px] text-[#64748B] uppercase tracking-wider shrink-0">metrics</span>
+            <span id="metrics-ticker" class="text-xs font-mono text-[#2563EB] truncate">● loading…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Quick Links + Customizer -->
+      <div class="flex items-center gap-3">
+        <a href="#" onclick="window.__DS_switchToGui && window.__DS_switchToGui(); return false;" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-semibold text-[#475569] hover:bg-[#F1F5F9] transition">
+          <span>Resume</span>
+        </a>
+        <a href="https://github.com/alexrivera" target="_blank" rel="noopener" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-semibold text-[#475569] hover:bg-[#F1F5F9] transition">
+          <span class="text-xs">⌘</span> <span>GitHub</span>
+        </a>
+        <button id="btn-customizer" class="w-9 h-9 rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[#475569] hover:bg-[#F1F5F9] transition ml-2" title="Settings / Customizer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <main id="app" class="pt-16 min-h-screen relative">
+
+    <!-- GUI MODE -->
+    <section id="gui-mode" class="relative z-10">
+      <!-- content rendered by js/gui.js -->
+    </section>
+
+    <!-- TERMINAL MODE: light page hosting a clean dark code window -->
+    <section id="terminal-mode" class="hidden inset-0 bg-[#F8FAFC] z-10 flex flex-col p-4 md:p-8">
+      <div class="terminal-window terminal-screen flex-1 overflow-hidden" id="terminal-screen"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== CUSTOMIZER DRAWER ===================== -->
+  <div id="customizer-backdrop" class="customizer-backdrop"></div>
+  <div id="customizer-drawer" class="customizer-drawer">
+    <div class="h-full flex flex-col" id="customizer-content"></div>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script type="module">
+    import { Store } from './js/state.js';
+    import { initApp, switchToGui, switchToTerminal } from './js/app.js';
+    Store.load();
+    initApp();
+  </script>
+</body>
+</html>
